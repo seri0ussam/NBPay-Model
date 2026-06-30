@@ -317,7 +317,7 @@ body::before{content:'';position:fixed;inset:0;
   <div class="onb-card" style="border-color:rgba(59,130,246,.25)">
     <div class="onb-num" style="background:var(--blue-s);color:var(--blue)">②</div>
     <div style="font-family:var(--ff-display);font-weight:700;font-size:13px;color:var(--text);margin-bottom:5px">Проверка в NBPay</div>
-    <div style="font-size:11px;color:var(--text3);line-height:1.6">NBPay проводит KYB/AML проверку ТСП. При одобрении — передаёт пакет документов в ТП для регистрации субмерчанта</div>
+    <div style="font-size:11px;color:var(--text3);line-height:1.6">NBPay проводит KYB/AML проверку ТСП. При одобрении — передаёт пакет документов Партнёру для регистрации субмерчанта</div>
     <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
       <span class="tag t-blue">Внутренняя проверка</span>
     </div>
@@ -330,11 +330,11 @@ body::before{content:'';position:fixed;inset:0;
     <div class="harrow-icon">→</div>
   </div>
 
-  <!-- Этап 2: ТП -->
+  <!-- Этап 2: Партнёр -->
   <div class="onb-card" style="border-color:rgba(139,92,246,.25)">
     <div class="onb-num" style="background:var(--violet-s);color:var(--violet)">③</div>
-    <div style="font-family:var(--ff-display);font-weight:700;font-size:13px;color:var(--text);margin-bottom:5px">Регистрация в ТП</div>
-    <div style="font-size:11px;color:var(--text3);line-height:1.6">ТП проверяет документы, присваивает MCC, регистрирует ТСП как субмерчанта. Выдаёт NBPay <strong style="color:var(--violet)">merchantCode</strong> терминала</div>
+    <div style="font-family:var(--ff-display);font-weight:700;font-size:13px;color:var(--text);margin-bottom:5px">Регистрация у Партнёра</div>
+    <div style="font-size:11px;color:var(--text3);line-height:1.6">Партнёр проверяет документы, присваивает MCC, регистрирует ТСП как субмерчанта. Выдаёт NBPay <strong style="color:var(--violet)">merchantCode</strong> терминала</div>
     <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
       <span class="tag t-violet">merchantCode</span>
       <span class="tag t-violet">MCC</span>
@@ -413,7 +413,7 @@ body::before{content:'';position:fixed;inset:0;
       <!-- API Gateway -->
       <div class="gateway">
         <div class="gw-title">🔌 NBPay API Gateway</div>
-        <div class="gw-desc">Единая точка интеграции для всех ТСП. Аутентификация по API-ключу, роутинг, rate limiting. ТСП взаимодействует только здесь — никакого прямого доступа к ТП.</div>
+        <div class="gw-desc">Единая точка интеграции для всех ТСП. Аутентификация по API-ключу, роутинг, rate limiting. ТСП взаимодействует только здесь — никакого прямого доступа к Партнёру.</div>
         <div class="gw-methods">
           <span class="tag t-blue">POST /payments</span>
           <span class="tag t-blue">GET /payments/{id}</span>
@@ -427,17 +427,17 @@ body::before{content:'';position:fixed;inset:0;
         <div class="mod">
           <div class="mod-icon">⚙️</div>
           <div class="mod-title">Payment Proxy</div>
-          <div class="mod-desc">Транслирует запрос ТСП → API ТП, подставляя merchantCode нужного субмерчанта. Трансформирует ответ обратно в формат NBPay</div>
+          <div class="mod-desc">Транслирует запрос ТСП → API Партнёра, подставляя merchantCode нужного субмерчанта. Трансформирует ответ обратно в формат NBPay</div>
         </div>
         <div class="mod">
           <div class="mod-icon">📢</div>
           <div class="mod-title">Webhook Dispatcher</div>
-          <div class="mod-desc">Принимает webhook от ТП → трансформирует в формат NBPay → доставляет ТСП. Retry и логирование</div>
+          <div class="mod-desc">Принимает webhook от Партнёра → трансформирует в формат NBPay → доставляет ТСП. Retry и логирование</div>
         </div>
         <div class="mod">
           <div class="mod-icon">↩️</div>
           <div class="mod-title">Refund & CB Handler</div>
-          <div class="mod-desc">Возвраты по запросу из ЛК или API. Чарджбэки: резерв → приём доказательств → оспаривание через ТП</div>
+          <div class="mod-desc">Возвраты по запросу из ЛК или API. Чарджбэки: резерв → приём доказательств → оспаривание через Партнёра</div>
         </div>
         <div class="mod">
           <div class="mod-icon">📅</div>
@@ -477,7 +477,7 @@ body::before{content:'';position:fixed;inset:0;
         <span class="tag t-violet">PCI DSS L1</span>
         <span class="tag t-gray">Резидент РФ</span>
       </div>
-      <div class="card-body" style="margin-top:10px">NBPay — мастер-мерчант. Каждый ТСП — субмерчант с отдельным терминалом и merchantCode. ТП не знает о бизнес-логике NBPay и не взаимодействует с ТСП напрямую.</div>
+      <div class="card-body" style="margin-top:10px">NBPay — мастер-мерчант. Каждый ТСП — субмерчант с отдельным терминалом и merchantCode. Партнёр не знает о бизнес-логике NBPay и не взаимодействует с ТСП напрямую.</div>
     </div>
 
     <div class="vconn vc-violet">
@@ -541,7 +541,7 @@ body::before{content:'';position:fixed;inset:0;
     <div class="step-box">
       <div class="step-n" style="background:var(--blue-s);color:var(--blue)">2</div>
       <div class="step-title">Подстановка merchantCode</div>
-      <div class="step-desc">Payment Proxy находит merchantCode субмерчанта и формирует запрос к ТП</div>
+      <div class="step-desc">Payment Proxy находит merchantCode субмерчанта и формирует запрос к Партнёру</div>
       <span class="step-actor" style="color:var(--blue);background:var(--blue-s)">NBPay internal</span>
     </div>
     <div class="step-arrow">→</div>
@@ -550,9 +550,9 @@ body::before{content:'';position:fixed;inset:0;
   <div class="flow-step">
     <div class="step-box">
       <div class="step-n" style="background:var(--violet-s);color:var(--violet)">3</div>
-      <div class="step-title">Запрос к ТП</div>
-      <div class="step-desc">NBPay вызывает API ТП с merchantCode → получает URL платёжной формы</div>
-      <span class="step-actor" style="color:var(--violet);background:var(--violet-s)">NBPay → ТП</span>
+      <div class="step-title">Запрос к Партнёру</div>
+      <div class="step-desc">NBPay вызывает API Партнёра с merchantCode → получает URL платёжной формы</div>
+      <span class="step-actor" style="color:var(--violet);background:var(--violet-s)">NBPay → Партнёр</span>
     </div>
     <div class="step-arrow">→</div>
   </div>
@@ -561,7 +561,7 @@ body::before{content:'';position:fixed;inset:0;
     <div class="step-box">
       <div class="step-n" style="background:var(--amber-s);color:var(--amber)">4</div>
       <div class="step-title">Платёжная форма</div>
-      <div class="step-desc">NBPay возвращает paymentUrl ТСП. ТСП редиректит покупателя на страницу ТП</div>
+      <div class="step-desc">NBPay возвращает paymentUrl ТСП. ТСП редиректит покупателя на страницу Партнёра</div>
       <span class="step-actor" style="color:var(--amber);background:var(--amber-s)">Покупатель</span>
     </div>
     <div class="step-arrow">→</div>
@@ -571,8 +571,8 @@ body::before{content:'';position:fixed;inset:0;
     <div class="step-box">
       <div class="step-n" style="background:var(--violet-s);color:var(--violet)">5</div>
       <div class="step-title">3DS + Авторизация</div>
-      <div class="step-desc">ТП → НСПК → банк-эмитент. 3DS-проверка. Холд суммы на карте покупателя</div>
-      <span class="step-actor" style="color:var(--violet);background:var(--violet-s)">ТП → НСПК → Банк</span>
+      <div class="step-desc">Партнёр → НСПК → банк-эмитент. 3DS-проверка. Холд суммы на карте покупателя</div>
+      <span class="step-actor" style="color:var(--violet);background:var(--violet-s)">Партнёр → НСПК → Банк</span>
     </div>
     <div class="step-arrow">→</div>
   </div>
@@ -580,9 +580,9 @@ body::before{content:'';position:fixed;inset:0;
   <div class="flow-step">
     <div class="step-box">
       <div class="step-n" style="background:var(--blue-s);color:var(--blue)">6</div>
-      <div class="step-title">Webhook от ТП</div>
-      <div class="step-desc">ТП → NBPay: статус COMPLETED. NBPay зачисляет на VA ТСП сумму за вычетом комиссий</div>
-      <span class="step-actor" style="color:var(--blue);background:var(--blue-s)">ТП → NBPay</span>
+      <div class="step-title">Webhook от Партнёра</div>
+      <div class="step-desc">Партнёр → NBPay: статус COMPLETED. NBPay зачисляет на VA ТСП сумму за вычетом комиссий</div>
+      <span class="step-actor" style="color:var(--blue);background:var(--blue-s)">Партнёр → NBPay</span>
     </div>
     <div class="step-arrow">→</div>
   </div>
@@ -617,14 +617,14 @@ body::before{content:'';position:fixed;inset:0;
 
   <div class="sett-arrow">
     <div class="sett-line" style="background:rgba(245,158,11,.3)"></div>
-    <div class="sett-lbl" style="color:var(--amber);background:var(--amber-s);border:1px solid rgba(245,158,11,.2)">→ ТП</div>
+    <div class="sett-lbl" style="color:var(--amber);background:var(--amber-s);border:1px solid rgba(245,158,11,.2)">→ Партнёр</div>
     <div class="sett-icon" style="color:var(--amber)">→</div>
   </div>
 
   <div class="sett-card" style="border-color:rgba(139,92,246,.25)">
     <div class="sett-actor" style="color:var(--violet)">Партнёр</div>
     <div class="sett-amount" style="color:var(--violet)">1 000 ₽</div>
-    <div class="sett-note">Рубли на счёте ТП. Удерживает свою комиссию при расчёте с NBPay</div>
+    <div class="sett-note">Рубли на счёте Партнёра. Удерживает свою комиссию при расчёте с NBPay</div>
   </div>
 
   <div class="sett-arrow">
@@ -636,7 +636,7 @@ body::before{content:'';position:fixed;inset:0;
   <div class="sett-card" style="border-color:rgba(59,130,246,.25)">
     <div class="sett-actor" style="color:var(--blue)">NBPay</div>
     <div class="sett-amount" style="color:var(--blue)">970 ₽</div>
-    <div class="sett-note">Рубли за вычетом комиссии ТП. NBPay начисляет на VA ТСП и удерживает свою комиссию</div>
+    <div class="sett-note">Рубли за вычетом комиссии Партнёра. NBPay начисляет на VA ТСП и удерживает свою комиссию</div>
   </div>
 
   <div class="sett-arrow">
@@ -669,18 +669,18 @@ body::before{content:'';position:fixed;inset:0;
   </div>
   <div class="callout">
     <div class="callout-icon">🎛️</div>
-    <div class="callout-title">Терминал = субмерчант в ТП</div>
-    <div class="callout-desc">Каждый ТСП — отдельная учётная запись в ТП с уникальным merchantCode и MCC. Изоляция лимитов и рисков. Покупатель разницы не замечает.</div>
+    <div class="callout-title">Терминал = субмерчант у Партнёра</div>
+    <div class="callout-desc">Каждый ТСП — отдельная учётная запись у Партнёра с уникальным merchantCode и MCC. Изоляция лимитов и рисков. Покупатель разницы не замечает.</div>
   </div>
   <div class="callout">
     <div class="callout-icon">💱</div>
     <div class="callout-title">FX Settlement</div>
-    <div class="callout-desc">NBPay принимает RUB от ТП, конвертирует по рыночному курсу с маржой и переводит ТСП в USD / EUR / AED на зарубежные реквизиты.</div>
+    <div class="callout-desc">NBPay принимает RUB от Партнёра, конвертирует по рыночному курсу с маржой и переводит ТСП в USD / EUR / AED на зарубежные реквизиты.</div>
   </div>
   <div class="callout">
     <div class="callout-icon">🪪</div>
     <div class="callout-title">Двухэтапный онбординг</div>
-    <div class="callout-desc">KYB в NBPay + регистрация субмерчанта в ТП. Скорость активации ТСП зависит от скорости проверки в ТП — ключевой операционный параметр.</div>
+    <div class="callout-desc">KYB в NBPay + регистрация субмерчанта у Партнёра. Скорость активации ТСП зависит от скорости проверки у Партнёра — ключевой операционный параметр.</div>
   </div>
 </div>
 
