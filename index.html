@@ -281,7 +281,7 @@ body::before{content:'';position:fixed;inset:0;
 <div class="legend a2">
   <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>ТСП-нерезидент</div>
   <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div>NBPay (PSP, ОАЭ)</div>
-  <div class="leg"><div class="leg-dot" style="background:var(--violet)"></div>НКО «Твои Платежи» (РФ)</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--violet)"></div>Партнёр (РФ)</div>
   <div class="leg"><div class="leg-dot" style="background:var(--amber)"></div>Покупатель / Банк-эмитент</div>
   <div class="leg"><div class="leg-dot" style="background:var(--slate)"></div>НСПК / Инфраструктура</div>
 </div>
@@ -380,7 +380,7 @@ body::before{content:'';position:fixed;inset:0;
       <div class="card-title">ТСП-нерезидент</div>
       <div class="card-sub">Иностранный маркетплейс / сервис</div>
       <div class="card-tags"><span class="tag t-gray">Any Jurisdiction</span><span class="tag t-gray">Нерезидент РФ</span></div>
-      <div class="card-body" style="margin-top:10px">Хочет продавать в РФ, но не может принимать рубли напрямую. Интегрируется <strong style="color:var(--text)">только с NBPay</strong> — не знает о существовании НКО «Твои Платежи». Каждый ТСП = отдельный субмерчант в ТП.</div>
+      <div class="card-body" style="margin-top:10px">Хочет продавать в РФ, но не может принимать рубли напрямую. Интегрируется <strong style="color:var(--text)">только с NBPay</strong> — не знает о существовании Партнёра. Каждый ТСП = отдельный субмерчант у Партнёра.</div>
     </div>
 
     <div class="vconn vc-green">
@@ -399,7 +399,7 @@ body::before{content:'';position:fixed;inset:0;
         <span class="tag t-amber">СБП</span>
         <span class="tag t-amber">Visa/MC (RU)</span>
       </div>
-      <div class="card-body" style="margin-top:10px">Не онбордится. Видит платёжную форму НКО «Твои Платежи» — как при оплате в Telegram. Платит рублями.</div>
+      <div class="card-body" style="margin-top:10px">Не онбордится. Видит платёжную форму Партнёра — как при оплате в Telegram. Платит рублями.</div>
     </div>
   </div>
 
@@ -454,7 +454,7 @@ body::before{content:'';position:fixed;inset:0;
 
       <!-- Terminals -->
       <div class="terms-box">
-        <div class="terms-lbl">Терминалы субмерчантов в НКО «Твои Платежи»</div>
+        <div class="terms-lbl">Терминалы субмерчантов у Партнёра</div>
         <div class="terms-row">
           <div class="term-chip">TSP-001 <span>merchantCode · MCC 5999</span></div>
           <div class="term-chip">TSP-002 <span>merchantCode · MCC 7372</span></div>
@@ -470,7 +470,7 @@ body::before{content:'';position:fixed;inset:0;
 
     <div class="card c-violet">
       <div class="card-icon ci-violet">⚡</div>
-      <div class="card-title">НКО «Твои Платежи»</div>
+      <div class="card-title">Партнёр</div>
       <div class="card-sub">Процессинг · Лиц. ЦБ РФ</div>
       <div class="card-tags">
         <span class="tag t-violet">Эквайер</span>
@@ -622,7 +622,7 @@ body::before{content:'';position:fixed;inset:0;
   </div>
 
   <div class="sett-card" style="border-color:rgba(139,92,246,.25)">
-    <div class="sett-actor" style="color:var(--violet)">НКО «Твои Платежи»</div>
+    <div class="sett-actor" style="color:var(--violet)">Партнёр</div>
     <div class="sett-amount" style="color:var(--violet)">1 000 ₽</div>
     <div class="sett-note">Рубли на счёте ТП. Удерживает свою комиссию при расчёте с NBPay</div>
   </div>
@@ -665,7 +665,7 @@ body::before{content:'';position:fixed;inset:0;
   <div class="callout">
     <div class="callout-icon">🧅</div>
     <div class="callout-title">Прозрачность для ТСП</div>
-    <div class="callout-desc">ТСП видит только NBPay API и ЛК. НКО «Твои Платежи» — невидимый rail. Смена или добавление провайдера без изменений на стороне ТСП.</div>
+    <div class="callout-desc">ТСП видит только NBPay API и ЛК. Партнёр — невидимый rail. Смена или добавление провайдера без изменений на стороне ТСП.</div>
   </div>
   <div class="callout">
     <div class="callout-icon">🎛️</div>
